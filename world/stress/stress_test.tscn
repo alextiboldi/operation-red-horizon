@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/stress/stress_test.gd" id="1_stress"]
+
+[node name="StressTest" type="Node3D"]
+script = ExtResource("1_stress")
+
+[node name="Results" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Label" type="Label" parent="Results"]
+offset_left = 24.0
+offset_top = 90.0
+offset_right = 800.0
+offset_bottom = 270.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Stress test. It plays a fight in every level, and takes about a minute.
+"

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/pistol.glb" id="1_model"]
+
+[sub_resource type="Animation" id="Animation_1ohd4"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftHand")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.039, -0.062, 0.096)
+
+[sub_resource type="Animation" id="Animation_5icxk"]
+resource_name = "reload"
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftHand")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.039, -0.062, 0.096, 0.12, 1, -0.045, -0.13, 0.11, 0.28, 1, -0.075, -0.25, 0.17, 0.42, 1, -0.125, -0.35, 0.22999999, 0.52, 1, -0.125, -0.35, 0.22999999, 0.72, 1, -0.055, -0.21, 0.13, 0.82, 1, -0.045, -0.13, 0.11, 1, 1, -0.039, -0.062, 0.096)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f30ot"]
+_data = {
+&"RESET": SubResource("Animation_1ohd4"),
+&"reload": SubResource("Animation_5icxk")
+}
+
+[node name="Pistol" type="Node3D" unique_id=537946690]
+
+[node name="Model" parent="." unique_id=2001473774 instance=ExtResource("1_model")]
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1690905407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.088, -0.234)
+
+[node name="Sight" type="Marker3D" parent="." unique_id=861457808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1145, 0.3)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=995129652]
+transform = Transform3D(0, 0, -1, 0.9872, -0.1595, 0, -0.1595, -0.9872, 0, 0.03, -0.012, 0.106)
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=661946788]
+transform = Transform3D(0.2509, 0.7696, 0.5872, -0.3582, -0.4897, 0.7949, 0.8993, -0.4098, 0.1527, -0.039, -0.062, 0.096)
+
+[node name="Rail" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.107, -0.03)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1073097542]
+libraries/ = SubResource("AnimationLibrary_f30ot")

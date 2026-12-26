@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://weapons/parts/suppressor.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Suppressor"
+slot = 1
+note = "Only heard from close by, and no flash."
+fits = Array[StringName]([&"rifle", &"smg", &"marksman", &"sniper", &"pistol"])
+model = ExtResource("2_model")
+weight_kg = 0.4
+carries = 0.2
+suppresses = true

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/PlayerController.gd" id="1_player"]
+[ext_resource type="Script" path="res://player/camera_rig.gd" id="2_rig"]
+
+[node name="Player" type="Node" groups=["players"]]
+process_priority = -1
+process_physics_priority = -1
+script = ExtResource("1_player")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2_rig")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 55.0
+far = 400.0
+
+[node name="Remote" type="Camera3D" parent="."]
+fov = 60.0
+far = 400.0

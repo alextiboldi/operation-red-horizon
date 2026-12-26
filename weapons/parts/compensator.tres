@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://weapons/parts/compensator.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Compensator"
+slot = 1
+note = "Kicks much less. A little louder."
+fits = Array[StringName]([&"rifle", &"smg", &"marksman", &"sniper", &"heavy"])
+model = ExtResource("2_model")
+weight_kg = 0.1
+recoil = 0.7
+carries = 1.1

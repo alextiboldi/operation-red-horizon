@@ -1,0 +1,21 @@
+# Gets a certificate for the domain by itself. See docs/server.md.
+{$DOMAIN} {
+	@rooms path /new /join/*
+	reverse_proxy @rooms rooms:8061
+
+	root * /srv
+	encode {
+		zstd
+		gzip
+		match {
+			header Content-Type application/wasm*
+			header Content-Type application/octet-stream*
+			header Content-Type text/*
+		}
+	}
+	# Browsers keep every file, but ask each time whether there's a newer one. After an update, nobody plays with half of
+	# the old version.
+	header Cache-Control no-cache
+	header X-Content-Type-Options nosniff
+	file_server
+}

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/bark.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="2_grain"]
+[ext_resource type="Texture2D" path="res://look/leaves.webp" id="3_leaves"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/grain = ExtResource("2_grain")
+shader_parameter/leaves = ExtResource("3_leaves")

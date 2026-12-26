@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://weapons/parts/launcher.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Grenade launcher"
+slot = 4
+note = "Four grenades that come down behind cover."
+fits = Array[StringName]([&"rifle"])
+model = ExtResource("2_model")
+weight_kg = 2.5
+handling = 1.15
+grenades = 4

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://weapons/parts/stock_padded.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Padded stock"
+slot = 3
+note = "Kicks less. Slower to raise."
+fits = Array[StringName]([&"rifle", &"smg", &"shotgun", &"marksman", &"sniper", &"heavy", &"carbine", &"cannon"])
+model = ExtResource("2_model")
+weight_kg = 0.4
+recoil = 0.8
+handling = 1.1

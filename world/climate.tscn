@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/climate.gd" id="1_climate"]
+[ext_resource type="Script" path="res://world/climate_view.gd" id="2_view"]
+[ext_resource type="Shader" path="res://world/sky.gdshader" id="3_sky"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="4_grain"]
+[ext_resource type="Texture2D" path="res://look/skyline.webp" id="7_skyline"]
+[ext_resource type="Shader" path="res://world/rain.gdshader" id="5_rain"]
+[ext_resource type="Script" path="res://world/ambience.gd" id="6_ambience"]
+
+[sub_resource type="ShaderMaterial" id="Paint_sky"]
+resource_local_to_scene = true
+shader = ExtResource("3_sky")
+shader_parameter/grain = ExtResource("4_grain")
+shader_parameter/skyline = ExtResource("7_skyline")
+
+[sub_resource type="Sky" id="Sky"]
+resource_local_to_scene = true
+sky_material = SubResource("Paint_sky")
+radiance_size = 0
+
+[sub_resource type="Gradient" id="Grade"]
+offsets = PackedFloat32Array(0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.01, 0.013, 0.017, 1, 0.026, 0.031, 0.038, 1, 0.054, 0.061, 0.07, 1, 0.098, 0.106, 0.116, 1, 0.149, 0.156, 0.165, 1, 0.264, 0.268, 0.274, 1, 0.383, 0.384, 0.386, 1, 0.5, 0.5, 0.5, 1, 0.617, 0.616, 0.613, 1, 0.732, 0.73, 0.724, 1, 0.843, 0.84, 0.83, 1, 0.938, 0.935, 0.922, 1, 1, 0.996, 0.98, 1)
+
+[sub_resource type="GradientTexture1D" id="Grading"]
+gradient = SubResource("Grade")
+
+[sub_resource type="Environment" id="Environment"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.7, 0.8, 1)
+ambient_light_energy = 0.5
+reflected_light_source = 1
+tonemap_mode = 4
+ssao_radius = 0.9
+ssao_intensity = 2.6
+ssao_power = 1.7
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+adjustment_enabled = true
+adjustment_saturation = 1.12
+adjustment_color_correction = SubResource("Grading")
+fog_enabled = true
+fog_density = 0.0014
+fog_sun_scatter = 0.22
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="Paint_rain"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("5_rain")
+
+[sub_resource type="QuadMesh" id="Mesh_drop"]
+
+[sub_resource type="MultiMesh" id="Copies_drop"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("Mesh_drop")
+
+[node name="Climate" type="Node3D"]
+script = ExtResource("1_climate")
+
+[node name="View" type="Node3D" parent="."]
+script = ExtResource("2_view")
+
+[node name="Light" type="DirectionalLight3D" parent="View"]
+shadow_enabled = true
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 100.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="View"]
+environment = SubResource("Environment")
+
+[node name="Ambience" type="Node3D" parent="View"]
+script = ExtResource("6_ambience")
+
+[node name="Rain" type="MultiMeshInstance3D" parent="View"]
+visible = false
+material_override = SubResource("Paint_rain")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+multimesh = SubResource("Copies_drop")

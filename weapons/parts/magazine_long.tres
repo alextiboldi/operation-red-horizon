@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Long magazine"
+slot = 6
+note = "Half as many rounds again. Heavier, and slower to change."
+fits = Array[StringName]([&"rifle", &"smg", &"marksman", &"sniper", &"carbine"])
+weight_kg = 0.25
+rounds = 1.5
+reloading = 1.25
+handling = 1.05
+deeper_m = 0.075

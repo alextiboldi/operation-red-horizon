@@ -1,0 +1,311 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/marks.gd" id="1_marks"]
+[ext_resource type="Script" path="res://world/sounds.gd" id="2_sounds"]
+[ext_resource type="Script" path="res://world/blasts.gd" id="3_blasts"]
+[ext_resource type="Script" path="res://world/flashes.gd" id="4_flashes"]
+[ext_resource type="Script" path="res://world/tracers.gd" id="5_tracers"]
+[ext_resource type="Shader" path="res://look/effect.gdshader" id="6_effect"]
+[ext_resource type="Texture2D" path="res://look/effects.webp" id="7_sheet"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="8_grain"]
+[ext_resource type="Shader" path="res://world/tracers.gdshader" id="9_line"]
+
+[sub_resource type="ShaderMaterial" id="Material_hole"]
+render_priority = 0
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 10.0
+shader_parameter/tint = Color(0.62, 0.6, 0.58, 1)
+shader_parameter/is_flat = true
+shader_parameter/dissolves = 0.0
+
+[sub_resource type="QuadMesh" id="Mesh_hole"]
+material = SubResource("Material_hole")
+
+[sub_resource type="MultiMesh" id="Copies_hole"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_hole")
+
+[sub_resource type="ShaderMaterial" id="Material_scorch"]
+render_priority = 0
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 12.0
+shader_parameter/tint = Color(0.5, 0.47, 0.45, 1)
+shader_parameter/is_flat = true
+shader_parameter/dissolves = 0.0
+
+[sub_resource type="QuadMesh" id="Mesh_scorch"]
+material = SubResource("Material_scorch")
+
+[sub_resource type="MultiMesh" id="Copies_scorch"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_scorch")
+
+[sub_resource type="ShaderMaterial" id="Material_puff"]
+render_priority = 1
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 7.0
+shader_parameter/tint = Color(0.62, 0.59, 0.55, 1)
+shader_parameter/hides = 0.75
+shader_parameter/tilts = 1.2
+shader_parameter/turns = 0.4
+
+[sub_resource type="QuadMesh" id="Mesh_puff"]
+material = SubResource("Material_puff")
+
+[sub_resource type="MultiMesh" id="Copies_puff"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_puff")
+
+[sub_resource type="ShaderMaterial" id="Material_smoke"]
+render_priority = 1
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 4.0
+shader_parameter/pictures = 3.0
+shader_parameter/tint = Color(0.6, 0.57, 0.54, 1)
+shader_parameter/hides = 0.92
+shader_parameter/tilts = 1.2
+shader_parameter/turns = 0.5
+
+[sub_resource type="QuadMesh" id="Mesh_smoke"]
+material = SubResource("Material_smoke")
+
+[sub_resource type="MultiMesh" id="Copies_smoke"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_smoke")
+
+[sub_resource type="ShaderMaterial" id="Material_fire"]
+render_priority = 2
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 2.0
+shader_parameter/pictures = 2.0
+shader_parameter/heat = 3.4
+shader_parameter/hides = 0.95
+shader_parameter/turns = 0.5
+shader_parameter/dissolves = 0.9
+
+[sub_resource type="QuadMesh" id="Mesh_fire"]
+material = SubResource("Material_fire")
+
+[sub_resource type="MultiMesh" id="Copies_fire"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_fire")
+
+[sub_resource type="ShaderMaterial" id="Material_flash"]
+render_priority = 3
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 0.0
+shader_parameter/pictures = 2.0
+shader_parameter/heat = 3.2
+shader_parameter/hides = 0.0
+shader_parameter/dissolves = 0.0
+
+[sub_resource type="QuadMesh" id="Mesh_flash"]
+material = SubResource("Material_flash")
+
+[sub_resource type="MultiMesh" id="Copies_flash"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_flash")
+
+[sub_resource type="ShaderMaterial" id="Material_spark"]
+render_priority = 3
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 8.0
+shader_parameter/pictures = 2.0
+shader_parameter/heat = 5.0
+shader_parameter/hides = 0.0
+shader_parameter/dissolves = 0.5
+
+[sub_resource type="QuadMesh" id="Mesh_spark"]
+material = SubResource("Material_spark")
+
+[sub_resource type="MultiMesh" id="Copies_spark"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_spark")
+
+[sub_resource type="ShaderMaterial" id="Material_wave"]
+render_priority = 2
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 13.0
+shader_parameter/heat = 0.8
+shader_parameter/hides = 0.0
+shader_parameter/dissolves = 0.6
+shader_parameter/tint = Color(1.0, 0.9, 0.8, 1)
+
+[sub_resource type="QuadMesh" id="Mesh_wave"]
+material = SubResource("Material_wave")
+
+[sub_resource type="MultiMesh" id="Copies_wave"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_wave")
+
+[sub_resource type="ShaderMaterial" id="Material_ember"]
+render_priority = 3
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 14.0
+shader_parameter/heat = 5.0
+shader_parameter/hides = 0.0
+shader_parameter/dissolves = 0.7
+shader_parameter/turns = 1.2
+
+[sub_resource type="QuadMesh" id="Mesh_ember"]
+material = SubResource("Material_ember")
+
+[sub_resource type="MultiMesh" id="Copies_ember"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_ember")
+
+[sub_resource type="ShaderMaterial" id="Material_dazzle"]
+render_priority = 3
+shader = ExtResource("6_effect")
+shader_parameter/sheet = ExtResource("7_sheet")
+shader_parameter/grain = ExtResource("8_grain")
+shader_parameter/first = 0.0
+shader_parameter/pictures = 2.0
+shader_parameter/heat = 5.0
+shader_parameter/hides = 0.0
+shader_parameter/dissolves = 0.0
+shader_parameter/is_white = true
+shader_parameter/tint = Color(0.9, 0.97, 1, 1)
+
+[sub_resource type="QuadMesh" id="Mesh_dazzle"]
+material = SubResource("Material_dazzle")
+
+[sub_resource type="MultiMesh" id="Copies_dazzle"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("Mesh_dazzle")
+
+[sub_resource type="ShaderMaterial" id="Material_line"]
+render_priority = 3
+shader = ExtResource("9_line")
+
+[node name="Effects" type="Node3D"]
+
+[node name="Scorches" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_scorch")
+script = ExtResource("1_marks")
+most = 16
+size_from = 5.4
+size_to = 5.4
+
+[node name="Holes" type="MultiMeshInstance3D" parent="." groups=["holes"]]
+cast_shadow = 0
+multimesh = SubResource("Copies_hole")
+script = ExtResource("1_marks")
+size_from = 0.1
+size_to = 0.1
+
+[node name="Smokes" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_smoke")
+script = ExtResource("1_marks")
+most = 54
+seconds = 6.0
+size_from = 2.0
+size_to = 8.0
+rises = 1.1
+
+[node name="Fires" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_fire")
+script = ExtResource("1_marks")
+most = 42
+seconds = 0.6
+size_from = 1.6
+size_to = 4.8
+rises = 2.4
+
+[node name="Waves" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_wave")
+script = ExtResource("1_marks")
+most = 6
+seconds = 0.32
+size_from = 1.0
+size_to = 13.0
+
+[node name="Dazzles" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_dazzle")
+script = ExtResource("1_marks")
+most = 3
+seconds = 0.35
+size_from = 14.0
+size_to = 4.0
+
+[node name="Embers" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("Copies_ember")
+script = ExtResource("1_marks")
+most = 12
+seconds = 1.5
+size_from = 2.5
+size_to = 8.5
+rises = 1.6
+
+[node name="Puffs" type="MultiMeshInstance3D" parent="." groups=["puffs"]]
+cast_shadow = 0
+multimesh = SubResource("Copies_puff")
+script = ExtResource("1_marks")
+most = 24
+seconds = 0.8
+size_from = 0.16
+size_to = 0.95
+rises = 0.12
+
+[node name="Sparks" type="MultiMeshInstance3D" parent="." groups=["sparks"]]
+cast_shadow = 0
+multimesh = SubResource("Copies_spark")
+script = ExtResource("1_marks")
+most = 24
+seconds = 0.2
+size_from = 0.16
+size_to = 0.62
+
+[node name="Flashes" type="MultiMeshInstance3D" parent="." groups=["flashes"]]
+cast_shadow = 0
+multimesh = SubResource("Copies_flash")
+script = ExtResource("4_flashes")
+most = 20
+seconds = 0.05
+size_from = 0.3
+size_to = 0.2
+
+[node name="Tracers" type="MultiMeshInstance3D" parent="." groups=["tracers"]]
+material_override = SubResource("Material_line")
+cast_shadow = 0
+script = ExtResource("5_tracers")
+
+[node name="Blasts" type="Node3D" parent="." groups=["blasts"]]
+script = ExtResource("3_blasts")
+
+[node name="Sounds" type="Node3D" parent="."]
+script = ExtResource("2_sounds")

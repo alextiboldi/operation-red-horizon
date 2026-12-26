@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/smg.glb" id="1_model"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftHand")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.09, 0.048, -0.21)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Magazine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_reload"]
+resource_name = "reload"
+length = 1.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftHand")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.09, 0.048, -0.21, 0.12, 1, -0.075, -0.085, -0.14, 0.28, 1, -0.115, -0.285, -0.09, 0.42, 1, -0.175, -0.415, 0.06, 0.52, 1, -0.175, -0.415, 0.06, 0.72, 1, -0.085, -0.215, -0.11, 0.82, 1, -0.075, -0.085, -0.14, 1, 1, -0.09, 0.048, -0.21)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Magazine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.12, 1, 0, 0, 0, 0.28, 1, -0.04, -0.2, 0.05, 0.42, 1, -0.1, -0.33, 0.2, 0.52, 1, -0.1, -0.33, 0.2, 0.72, 1, -0.01, -0.13, 0.03, 0.82, 1, 0, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_weapon"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"reload": SubResource("Animation_reload")
+}
+
+[node name="Smg" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, -0.39)
+
+[node name="Sight" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.2)
+
+[node name="RightHand" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, -1, 0.927, -0.375, 0, -0.375, -0.927, 0, 0.03, 0.03, 0.11)
+
+[node name="LeftHand" type="Marker3D" parent="."]
+transform = Transform3D(0.2348, 0.9703, 0.05761, 0.173, -0.1, 0.9798, 0.9565, -0.2201, -0.1914, -0.09, 0.048, -0.21)
+
+[node name="Rail" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.157, -0.12)
+
+[node name="Under" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067, -0.26)
+
+[node name="Side" type="Marker3D" parent="."]
+position = Vector3(-0.0252, 0.102, -0.255)
+
+[node name="Barrel" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.353)
+
+[node name="Butt" type="Marker3D" parent="."]
+position = Vector3(0, 0.058, 0.31)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_weapon")

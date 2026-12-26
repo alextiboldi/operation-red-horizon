@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/operator.gd" id="1_operator"]
+[ext_resource type="PackedScene" path="res://characters/body.tscn" id="2_body"]
+[ext_resource type="Script" path="res://characters/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://characters/exposure_component.gd" id="4_exposure"]
+[ext_resource type="Resource" path="res://weapons/rifle.tres" id="5_rifle"]
+[ext_resource type="Resource" path="res://weapons/pistol.tres" id="6_pistol"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="7_data"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+resource_local_to_scene = true
+radius = 0.3
+height = 1.8
+
+[node name="Operator" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_operator")
+loadout = Array[ExtResource("7_data")]([ExtResource("5_rifle"), ExtResource("6_pistol")])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Shape_body")
+
+[node name="Body" parent="." instance=ExtResource("2_body")]
+
+[node name="Eye" type="Marker3D" parent="."]
+position = Vector3(0.06, 1.63, -0.15)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="ExposureComponent" type="Node" parent="."]
+script = ExtResource("4_exposure")

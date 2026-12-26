@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/effect.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://look/effects.webp" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="3_grain"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/sheet = ExtResource("2_sheet")
+shader_parameter/grain = ExtResource("3_grain")
+shader_parameter/first = 4.0
+shader_parameter/pictures = 3.0
+shader_parameter/hides = 1.0
+shader_parameter/tilts = 1.2
+shader_parameter/turns = 2.5
+shader_parameter/dissolves = 0.9
+shader_parameter/even = 0.72
+shader_parameter/lifts = 0.8
+shader_parameter/tint = Color(0.56, 0.565, 0.57, 1)

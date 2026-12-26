@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://weapons/heavy.tscn" id="2_model"]
+
+[sub_resource type="Curve" id="Curve_recoil"]
+_limits = [0.0, 2.0, 0.0, 100.0]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(8, 0.5), 0.0, 0.0, 0, 0, Vector2(30, 0.35), 0.0, 0.0, 0, 0, Vector2(100, 0.45), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[resource]
+script = ExtResource("1_data")
+title = "Machine gun"
+model = ExtResource("2_model")
+automatic = true
+fire_rate = 650.0
+magazine_size = 100
+spare_magazines = 2
+reload_seconds = 5.0
+magazine_kg = 2.5
+weight_kg = 7.5
+damage = 46.0
+muzzle_velocity = 840.0
+penetration = 4
+zero_m = 200.0
+sound = &"heavy"
+recoil_curve = SubResource("Curve_recoil")
+audible_radius = 220.0

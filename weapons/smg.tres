@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://weapons/smg.tscn" id="2_model"]
+
+[sub_resource type="Curve" id="Curve_recoil"]
+_limits = [0.0, 2.0, 0.0, 30.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(5, 0.3), 0.0, 0.0, 0, 0, Vector2(30, 0.35), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[resource]
+script = ExtResource("1_data")
+title = "SMG"
+model = ExtResource("2_model")
+automatic = true
+fire_rate = 850.0
+magazine_size = 30
+spare_magazines = 4
+reload_seconds = 2.0
+magazine_kg = 0.4
+weight_kg = 2.9
+damage = 26.0
+muzzle_velocity = 400.0
+penetration = 2
+zero_m = 100.0
+sound = &"smg"
+recoil_curve = SubResource("Curve_recoil")
+audible_radius = 120.0

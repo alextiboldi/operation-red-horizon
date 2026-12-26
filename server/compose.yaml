@@ -1,0 +1,47 @@
+# The page and its rooms on one server, behind HTTPS. See docs/server.md.
+#
+#	DOMAIN=play.example.com docker compose up --build --detach
+
+x-careful: &careful
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  rooms:
+    <<: *careful
+    build: .
+    # Only pages from this domain may come in, and Caddy says who's behind them.
+    command: [python3, lobby.py, --host, 0.0.0.0, --proxies, "1", --origin, "https://${DOMAIN:?Set DOMAIN to where players will find the game}",
+              godot, --headless, --main-pack, game.pck, "res://net/room.tscn", --]
+    # What's in there takes up memory, too.
+    tmpfs: ["/tmp:size=16m"]
+    pids_limit: 256
+    # Whatever goes wrong in a room, the rest of the server goes on. See docs/server.md for how much a room takes. The
+    # second one counts swap as well, so there's none.
+    mem_limit: 2g
+    memswap_limit: 2g
+
+  web:
+    <<: *careful
+    image: caddy:2.11-alpine
+    environment: [DOMAIN]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv:ro
+      - certificates:/data
+    tmpfs: [/config]
+    cap_add: [NET_BIND_SERVICE]
+    depends_on: [rooms]
+
+networks:
+  # Without it, everybody who comes by IPv6 would seem to have the same address, and share the lobby's limits.
+  default:
+    enable_ipv6: true
+
+volumes:
+  certificates:

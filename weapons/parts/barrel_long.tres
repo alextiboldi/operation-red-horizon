@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Long barrel"
+slot = 0
+note = "Fast, flat rounds. Slow to raise."
+fits = Array[StringName]([&"rifle", &"smg", &"shotgun", &"marksman", &"sniper", &"heavy"])
+weight_kg = 0.5
+velocity = 1.15
+recoil = 0.95
+handling = 1.15
+longer_m = 0.09

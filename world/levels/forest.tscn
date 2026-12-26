@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/levels/forest.gd" id="1_forest"]
+[ext_resource type="NavigationMesh" path="res://world/levels/forest_ways.res" id="2_ways"]
+
+[node name="Forest" type="NavigationRegion3D"]
+navigation_mesh = ExtResource("2_ways")
+script = ExtResource("1_forest")

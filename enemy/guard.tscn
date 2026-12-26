@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/operator.tscn" id="1_operator"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="Resource" path="res://weapons/rifle.tres" id="3_rifle"]
+[ext_resource type="Script" path="res://enemy/detection_component.gd" id="4_senses"]
+[ext_resource type="Script" path="res://characters/pathfinder.gd" id="5_path"]
+[ext_resource type="Script" path="res://enemy/EnemyAI.gd" id="6_ai"]
+[ext_resource type="PackedScene" path="res://characters/looks/guard.glb" id="7_guard"]
+[ext_resource type="PackedScene" path="res://characters/looks/guard_2.glb" id="8_guard"]
+[ext_resource type="Script" path="res://world/taggable.gd" id="9_tag"]
+[ext_resource type="Script" path="res://characters/gunner.gd" id="10_gunner"]
+
+[node name="Guard" instance=ExtResource("1_operator")]
+side = &"enemy"
+looks = Array[PackedScene]([ExtResource("7_guard"), ExtResource("8_guard")])
+loadout = Array[ExtResource("2_data")]([ExtResource("3_rifle")])
+
+[node name="HealthComponent" parent="." index="3"]
+bleed_out_seconds = 0.0
+
+[node name="Tag" type="Node3D" parent="."]
+position = Vector3(0, 2.15, 0)
+script = ExtResource("9_tag")
+
+[node name="DetectionComponent" type="Node" parent="."]
+script = ExtResource("4_senses")
+
+[node name="Pathfinder" type="NavigationAgent3D" parent="."]
+script = ExtResource("5_path")
+
+[node name="Gunner" type="Node" parent="."]
+script = ExtResource("10_gunner")
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("6_ai")

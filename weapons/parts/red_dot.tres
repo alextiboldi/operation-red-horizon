@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://weapons/parts/red_dot.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Red dot"
+slot = 2
+note = "An open view, and quick on target."
+fits = Array[StringName]([&"rifle", &"smg", &"shotgun", &"marksman", &"sniper", &"heavy", &"pistol", &"carbine"])
+model = ExtResource("2_model")
+weight_kg = 0.1
+handling = 0.8
+hides = "Scope"

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy/guard.tscn" id="1_guard"]
+[ext_resource type="PackedScene" path="res://characters/looks/officer.glb" id="2_look"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_data"]
+[ext_resource type="Resource" path="res://weapons/pistol.tres" id="4_pistol"]
+
+[node name="Officer" instance=ExtResource("1_guard")]
+looks = Array[PackedScene]([ExtResource("2_look")])
+loadout = Array[ExtResource("3_data")]([ExtResource("4_pistol")])
+
+[node name="HealthComponent" parent="." index="3"]
+bleed_out_seconds = 40.0
+
+[node name="Tag" parent="." index="5"]
+kind = 3
+
+[node name="EnemyAI" parent="." index="9"]
+runs_errands = false

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/plume.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://look/effects.webp" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="3_grain"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/sheet = ExtResource("2_sheet")
+shader_parameter/grain = ExtResource("3_grain")

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/operator.tscn" id="1_operator"]
+[ext_resource type="Script" path="res://characters/pathfinder.gd" id="2_path"]
+[ext_resource type="Script" path="res://characters/gunner.gd" id="3_gunner"]
+[ext_resource type="Script" path="res://squad/squad_mate.gd" id="4_mate"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="5_data"]
+
+[node name="Mate" instance=ExtResource("1_operator")]
+loadout = Array[ExtResource("5_data")]([])
+
+[node name="HealthComponent" parent="." index="3"]
+damage_share = 0.6
+recovers_to = 0.5
+
+[node name="Pathfinder" type="NavigationAgent3D" parent="."]
+script = ExtResource("2_path")
+
+[node name="Gunner" type="Node" parent="."]
+script = ExtResource("3_gunner")
+first_error = 2.4
+settled_error = 0.5
+startled_within_m = 0.0
+is_trained = true
+pause_seconds = Vector2(0.25, 0.6)
+
+[node name="SquadMate" type="Node" parent="."]
+script = ExtResource("4_mate")

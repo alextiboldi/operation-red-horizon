@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/parts/red_dot.glb" id="1_model"]
+
+[node name="RedDot" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Sight" type="Marker3D" parent="."]
+position = Vector3(0, 0.05, 0)

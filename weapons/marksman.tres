@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://weapons/marksman.tscn" id="2_model"]
+
+[sub_resource type="Curve" id="Curve_recoil"]
+_limits = [0.0, 2.0, 0.0, 20.0]
+_data = [Vector2(0, 1.1), 0.0, 0.0, 0, 0, Vector2(20, 1.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1_data")
+title = "Marksman rifle"
+model = ExtResource("2_model")
+automatic = false
+fire_rate = 240.0
+magazine_size = 20
+spare_magazines = 4
+reload_seconds = 2.4
+magazine_kg = 0.6
+weight_kg = 4.9
+magnification = 2.5
+damage = 60.0
+muzzle_velocity = 780.0
+penetration = 3
+sound = &"marksman"
+recoil_curve = SubResource("Curve_recoil")
+audible_radius = 180.0

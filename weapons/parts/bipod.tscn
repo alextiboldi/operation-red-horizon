@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/parts/bipod.glb" id="1_model"]
+[ext_resource type="Script" path="res://weapons/parts/bipod.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://weapons/parts/bipod_legs.glb" id="3_legs"]
+
+[node name="Bipod" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="Clamp" parent="." instance=ExtResource("1_model")]
+
+[node name="Legs" parent="." instance=ExtResource("3_legs")]
+position = Vector3(0, -0.008, -0.05)
+rotation = Vector3(1.5708, 0, 0)

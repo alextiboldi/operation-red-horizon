@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://squad/squad.gd" id="1_squad"]
+[ext_resource type="Script" path="res://squad/SyncShotManager.gd" id="2_sync"]
+[ext_resource type="PackedScene" path="res://squad/mate.tscn" id="4_mate"]
+
+[node name="Squad" type="Node3D"]
+script = ExtResource("1_squad")
+
+[node name="Leader" parent="." instance=ExtResource("4_mate")]
+call_sign = "Lead"
+
+[node name="Mate1" parent="." instance=ExtResource("4_mate")]
+position = Vector3(2.4, 0, 1.8)
+call_sign = "Ash"
+
+[node name="Mate2" parent="." instance=ExtResource("4_mate")]
+position = Vector3(-2.4, 0, 2.2)
+call_sign = "Kite"
+
+[node name="Mate3" parent="." instance=ExtResource("4_mate")]
+position = Vector3(0.5, 0, 4.4)
+call_sign = "Vega"
+
+[node name="SyncShotManager" type="Node" parent="."]
+script = ExtResource("2_sync")

@@ -1,0 +1,534 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://ui/icons/person.svg" id="2_person"]
+[ext_resource type="Texture2D" path="res://ui/icons/heart-pulse.svg" id="3_heart"]
+[ext_resource type="Texture2D" path="res://ui/icons/refresh-cw.svg" id="4_reload"]
+[ext_resource type="Texture2D" path="res://ui/icons/crosshair.svg" id="5_crosshair"]
+[ext_resource type="Texture2D" path="res://ui/icons/ban.svg" id="6_ban"]
+[ext_resource type="Texture2D" path="res://ui/icons/bandage.svg" id="7_bandage"]
+[ext_resource type="Texture2D" path="res://ui/icons/eye.svg" id="8_eye"]
+[ext_resource type="Script" path="res://ui/awareness.gd" id="9_awareness"]
+[ext_resource type="Script" path="res://ui/markers.gd" id="10_markers"]
+[ext_resource type="Shader" path="res://ui/lens.gdshader" id="11_lens"]
+[ext_resource type="Texture2D" path="res://ui/icons/battery.svg" id="12_battery"]
+[ext_resource type="Script" path="res://ui/squad_list.gd" id="13_squad"]
+[ext_resource type="Script" path="res://ui/radio_log.gd" id="14_radio"]
+[ext_resource type="Script" path="res://ui/wheel_view.gd" id="15_wheel"]
+[ext_resource type="Shader" path="res://ui/night_vision.gdshader" id="16_night"]
+[ext_resource type="Script" path="res://ui/captions.gd" id="17_captions"]
+[ext_resource type="Texture2D" path="res://ui/icons/rocket.svg" id="19_rocket"]
+[ext_resource type="Script" path="res://ui/lessons.gd" id="20_lessons"]
+[ext_resource type="Shader" path="res://ui/film.gdshader" id="21_film"]
+[ext_resource type="Script" path="res://ui/compass.gd" id="22_compass"]
+[ext_resource type="Texture2D" path="res://ui/icons/drone.svg" id="23_drone"]
+[ext_resource type="Texture2D" path="res://ui/icons/bomb.svg" id="24_bomb"]
+[ext_resource type="Texture2D" path="res://ui/icons/shield.svg" id="25_shield"]
+
+[sub_resource type="ShaderMaterial" id="Paint_lens"]
+resource_local_to_scene = true
+shader = ExtResource("11_lens")
+
+[sub_resource type="ShaderMaterial" id="Paint_night"]
+resource_local_to_scene = true
+shader = ExtResource("16_night")
+
+[sub_resource type="ShaderMaterial" id="Paint_film"]
+resource_local_to_scene = true
+shader = ExtResource("21_film")
+
+[sub_resource type="StyleBoxEmpty" id="Nothing"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="NightVision" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Paint_night")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Film" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("Paint_film")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Lens" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Paint_lens")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Markers" type="Control" parent="."]
+texture_filter = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("10_markers")
+
+[node name="Compass" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(440, 42)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 14.0
+offset_right = 220.0
+offset_bottom = 56.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nothing")
+script = ExtResource("22_compass")
+
+[node name="LensPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 4
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="LensPanel"]
+theme_override_constants/separation = 4
+
+[node name="Line" type="HBoxContainer" parent="LensPanel/Rows"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LensText" type="Label" parent="LensPanel/Rows/Line"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "124 m"
+
+[node name="Height" type="Label" parent="LensPanel/Rows/Line"]
+unique_name_in_owner = true
+visible = false
+theme_override_font_sizes/font_size = 18
+text = "35 m up"
+
+[node name="Battery" type="HBoxContainer" parent="LensPanel/Rows/Line"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="LensPanel/Rows/Line/Battery"]
+custom_minimum_size = Vector2(24, 24)
+texture = ExtResource("12_battery")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BatteryBar" type="ProgressBar" parent="LensPanel/Rows/Line/Battery"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 8)
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="Strikes" type="HBoxContainer" parent="LensPanel/Rows/Line"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="LensPanel/Rows/Line/Strikes"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("19_rocket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StrikesText" type="Label" parent="LensPanel/Rows/Line/Strikes"]
+unique_name_in_owner = true
+text = "H for mortar, 2 left"
+
+[node name="Module" type="HBoxContainer" parent="LensPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ModuleIcon" type="TextureRect" parent="LensPanel/Rows/Module"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModuleText" type="Label" parent="LensPanel/Rows/Module"]
+unique_name_in_owner = true
+text = "Left button for speaker"
+
+[node name="Lessons" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 122.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("20_lessons")
+
+[node name="Awareness" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("9_awareness")
+
+[node name="Left" type="VBoxContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Squad" type="PanelContainer" parent="Left"]
+unique_name_in_owner = true
+texture_filter = 4
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="SquadList" type="GridContainer" parent="Left/Squad"]
+unique_name_in_owner = true
+script = ExtResource("13_squad")
+
+[node name="RadioLog" type="VBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("14_radio")
+
+[node name="GoalPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 4
+offset_left = 24.0
+offset_top = 24.0
+mouse_filter = 2
+
+[node name="Captions" type="VBoxContainer" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_right = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("17_captions")
+
+[node name="WheelView" type="Control" parent="."]
+visible = false
+texture_filter = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("15_wheel")
+
+[node name="Body" type="PanelContainer" parent="Left"]
+texture_filter = 4
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Left/Body"]
+theme_override_constants/separation = 6
+
+[node name="StanceRow" type="HBoxContainer" parent="Left/Body/Rows"]
+theme_override_constants/separation = 10
+
+[node name="StanceIcon" type="TextureRect" parent="Left/Body/Rows/StanceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("2_person")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stance" type="Label" parent="Left/Body/Rows/StanceRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 20
+text = "Standing"
+
+[node name="ExposureRow" type="HBoxContainer" parent="Left/Body/Rows"]
+theme_override_constants/separation = 10
+
+[node name="ExposureIcon" type="TextureRect" parent="Left/Body/Rows/ExposureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("8_eye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExposureBar" type="ProgressBar" parent="Left/Body/Rows/ExposureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 10)
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="Hidden" type="Label" parent="Left/Body/Rows/ExposureRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "Hidden"
+
+[node name="HealthRow" type="HBoxContainer" parent="Left/Body/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Left/Body/Rows/HealthRow"]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="ProgressBar" parent="Left/Body/Rows/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 10)
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="Health" type="Label" parent="Left/Body/Rows/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+theme_type_variation = &"Subheading"
+text = "100"
+horizontal_alignment = 2
+
+[node name="HeavyVest" type="TextureRect" parent="Left/Body/Rows/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 22)
+texture = ExtResource("25_shield")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DroneRow" type="HBoxContainer" parent="Left/Body/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Left/Body/Rows/DroneRow"]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("23_drone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DroneText" type="Label" parent="Left/Body/Rows/DroneRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "100%  150 s"
+
+[node name="SpareBatteries" type="Label" parent="Left/Body/Rows/DroneRow"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 18
+text = "+1"
+
+[node name="ChargeRow" type="HBoxContainer" parent="Left/Body/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Left/Body/Rows/ChargeRow"]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("24_bomb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChargeText" type="Label" parent="Left/Body/Rows/ChargeRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "2"
+
+[node name="Laid" type="Label" parent="Left/Body/Rows/ChargeRow"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 18
+text = "4 to set off 1"
+
+[node name="Pack" type="HBoxContainer" parent="Left/Body/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 18
+
+[node name="Ammo" type="PanelContainer" parent="."]
+texture_filter = 4
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Ammo"]
+custom_minimum_size = Vector2(190, 0)
+theme_override_constants/separation = 0
+
+[node name="Top" type="HBoxContainer" parent="Ammo/Rows"]
+theme_override_constants/separation = 8
+
+[node name="Weapon" type="Label" parent="Ammo/Rows/Top"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Rifle"
+
+[node name="ReloadIcon" type="TextureRect" parent="Ammo/Rows/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+texture = ExtResource("4_reload")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reload" type="Label" parent="Ammo/Rows/Top"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "Reloading"
+
+[node name="Numbers" type="HBoxContainer" parent="Ammo/Rows"]
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Rounds" type="Label" parent="Ammo/Rows/Numbers"]
+unique_name_in_owner = true
+theme_type_variation = &"Number"
+text = "30"
+
+[node name="Slash" type="Label" parent="Ammo/Rows/Numbers"]
+unique_name_in_owner = true
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 0.27, 0.15, 1)
+theme_override_font_sizes/font_size = 24
+text = "/"
+
+[node name="Spare" type="Label" parent="Ammo/Rows/Numbers"]
+unique_name_in_owner = true
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 24
+text = "120"
+
+[node name="Crosshair" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_crosshair")
+expand_mode = 1
+
+[node name="Shade" type="TextureRect" parent="Crosshair"]
+modulate = Color(0, 0, 0, 0.55)
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_crosshair")
+expand_mode = 1
+
+[node name="Blocked" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.56, 0.44, 1)
+texture_filter = 4
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_ban")
+expand_mode = 1
+
+[node name="HelpPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 4
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.7
+anchor_right = 0.5
+anchor_bottom = 0.7
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="HelpPanel"]
+theme_override_constants/separation = 8
+
+[node name="Line" type="HBoxContainer" parent="HelpPanel/Rows"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="HelpPanel/Rows/Line"]
+custom_minimum_size = Vector2(24, 24)
+texture = ExtResource("7_bandage")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Help" type="Label" parent="HelpPanel/Rows/Line"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 20
+text = "Hold F to help"
+
+[node name="HelpBar" type="ProgressBar" parent="HelpPanel/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 6)
+max_value = 1.0
+step = 0.0
+show_percentage = false

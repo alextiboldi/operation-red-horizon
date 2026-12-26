@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_part.gd" id="1_part"]
+
+[resource]
+script = ExtResource("1_part")
+title = "Subsonic rounds"
+slot = 7
+note = "Quieter, without a crack. Slow, weak, and they drop."
+fits = Array[StringName]([&"rifle", &"smg", &"marksman", &"sniper"])
+fastest = 300.0
+damage = 0.8
+carries = 0.75

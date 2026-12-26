@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy/guard.tscn" id="1_guard"]
+[ext_resource type="PackedScene" path="res://characters/looks/heavy.glb" id="2_look"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_data"]
+[ext_resource type="Resource" path="res://weapons/heavy.tres" id="4_gun"]
+
+[node name="Heavy" instance=ExtResource("1_guard")]
+looks = Array[PackedScene]([ExtResource("2_look")])
+loadout = Array[ExtResource("3_data")]([ExtResource("4_gun")])
+
+[node name="HealthComponent" parent="." index="3"]
+maximum = 150.0
+armour = 4
+
+[node name="Tag" parent="." index="5"]
+kind = 2
+
+[node name="Gunner" parent="." index="8"]
+first_error = 5.5
+settled_error = 2.2

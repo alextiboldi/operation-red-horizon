@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/land.gdshader" id="1_shader"]
+[ext_resource type="CompressedTexture2DArray" path="res://look/land_paint.webp" id="2_paint"]
+[ext_resource type="CompressedTexture2DArray" path="res://look/land_relief.webp" id="3_relief"]
+[ext_resource type="Texture2D" path="res://look/grain.webp" id="4_grain"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/paint = ExtResource("2_paint")
+shader_parameter/relief = ExtResource("3_relief")
+shader_parameter/grain = ExtResource("4_grain")
+

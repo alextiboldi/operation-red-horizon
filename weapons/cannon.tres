@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://weapons/cannon.tscn" id="2_model"]
+
+[sub_resource type="Curve" id="Curve_recoil"]
+_limits = [0.0, 6.0, 0.0, 10.0]
+_data = [Vector2(0, 5), 0.0, 0.0, 0, 0, Vector2(10, 5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1_data")
+title = "Anti-materiel rifle"
+model = ExtResource("2_model")
+automatic = false
+fire_rate = 40.0
+magazine_size = 10
+spare_magazines = 1
+reload_seconds = 4.5
+magazine_kg = 1.9
+weight_kg = 14.0
+magnification = 3.0
+damage = 200.0
+muzzle_velocity = 850.0
+penetration = 10
+sound = &"cannon"
+recoil_curve = SubResource("Curve_recoil")
+recoil_lying = 0.35
+audible_radius = 300.0

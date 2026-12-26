@@ -1,0 +1,260 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Operation: Red Horizon"
+run/main_scene="res://main.tscn"
+run/main_scene.tests="res://tests/run.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.05, 0.06, 0.07, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+SignalBus="*res://autoload/SignalBus.gd"
+Settings="*res://autoload/settings.gd"
+Progress="*res://autoload/progress.gd"
+
+[debug]
+
+file_logging/enable_file_logging.pc=false
+gdscript/warnings/untyped_declaration=2
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://ui/theme.tres"
+
+[input]
+
+move_forward={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":87)]
+}
+move_back={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":83)]
+}
+move_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":65)]
+}
+move_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":68)]
+}
+sprint={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194325)]
+}
+crouch={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":67)]
+}
+prone={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":90)]
+}
+lean_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":81)]
+}
+lean_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":69)]
+}
+reload={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":82)]
+}
+weapon_1={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":49)]
+}
+weapon_2={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":50)]
+}
+swap_shoulder={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":86)]
+}
+use={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":70)]
+}
+binoculars={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":66)]
+}
+drone={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":88)]
+}
+drone_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":32)]
+}
+drone_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":67)]
+}
+go={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":74)]
+}
+charge={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":52)]
+}
+first_aid={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":55)]
+}
+smoke={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":53)]
+}
+flash={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":54)]
+}
+command={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":71)]
+}
+helmet={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":89)]
+}
+pick_1={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":49)]
+}
+pick_2={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":50)]
+}
+pick_3={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":51)]
+}
+mark={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":84)]
+}
+night_vision={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":78)]
+}
+mortar={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":72)]
+}
+map={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":77)]
+}
+fire={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":1)]
+}
+aim={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":2)]
+}
+
+[red_horizon]
+
+server_url=""
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="operators"
+3d_physics/layer_3="enemies"
+3d_physics/layer_4="hitboxes"
+3d_physics/layer_5="foliage"
+3d_physics/layer_6="devices"
+3d_physics/layer_7="camouflage"
+3d_physics/layer_8="treetops"
+
+[navigation]
+
+3d/default_cell_size=0.2
+3d/default_cell_height=0.1
+3d/warnings/navmesh_edge_merge_errors=false
+
+[physics]
+
+common/physics_jitter_fix=0.0
+3d/physics_engine="Jolt Physics"
+jolt_physics_3d/limits/max_bodies.editor=40960
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/size=2048
+
+[shader_globals]
+
+look_sky={
+"type": "vec3",
+"value": Vector3(0.25, 0.23, 0.22)
+}
+look_ground={
+"type": "vec3",
+"value": Vector3(0.09, 0.07, 0.06)
+}
+look_top={
+"type": "vec3",
+"value": Vector3(0.12, 0.09, 0.08)
+}
+look_horizon={
+"type": "vec3",
+"value": Vector3(0.45, 0.24, 0.13)
+}
+look_glow={
+"type": "vec3",
+"value": Vector3(0.6, 0.4, 0.25)
+}
+look_to_light={
+"type": "vec3",
+"value": Vector3(0.4, 0.6, 0.7)
+}
+look_wet={
+"type": "float",
+"value": 0.0
+}
+look_snow={
+"type": "float",
+"value": 0.0
+}
+look_indoors={
+"type": "float",
+"value": 0.0
+}
+look_heat={
+"type": "float",
+"value": 0.0
+}
+look_detail={
+"type": "float",
+"value": 0.0
+}

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/parts/laser.glb" id="1_model"]
+[ext_resource type="Script" path="res://weapons/parts/laser_beam.gd" id="2_beam"]
+[ext_resource type="Shader" path="res://look/glow.gdshader" id="3_glow"]
+
+[sub_resource type="ShaderMaterial" id="Paint_beam"]
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.5, 1, 0.8, 1)
+shader_parameter/energy = 1.4
+shader_parameter/blinks = 0.0
+
+[sub_resource type="BoxMesh" id="Box_beam"]
+material = SubResource("Paint_beam")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="Paint_spot"]
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.7, 1, 0.9, 1)
+shader_parameter/energy = 5.0
+shader_parameter/blinks = 0.0
+
+[sub_resource type="SphereMesh" id="Ball_spot"]
+material = SubResource("Paint_spot")
+radial_segments = 10
+rings = 5
+
+[node name="Laser" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Box_beam")
+script = ExtResource("2_beam")
+
+[node name="Spot" type="MeshInstance3D" parent="Beam"]
+top_level = true
+cast_shadow = 0
+mesh = SubResource("Ball_spot")
